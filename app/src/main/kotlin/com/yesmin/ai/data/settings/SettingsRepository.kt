@@ -28,7 +28,9 @@ data class AppSettings(
     val streaming: Boolean = true,
     val memoryEnabled: Boolean = true,
     val speakReplies: Boolean = true,
-    val speechRate: Float = 1.0f
+    val speechRate: Float = 1.0f,
+    val adultAgeConfirmed: Boolean = false,
+    val adultModeEnabled: Boolean = false
 )
 
 object SettingsKeys {
@@ -43,6 +45,8 @@ object SettingsKeys {
     val MEMORY_ENABLED = booleanPreferencesKey("memory_enabled")
     val SPEAK_REPLIES = booleanPreferencesKey("speak_replies")
     val SPEECH_RATE = floatPreferencesKey("speech_rate")
+    val ADULT_AGE_CONFIRMED = booleanPreferencesKey("adult_age_confirmed")
+    val ADULT_MODE_ENABLED = booleanPreferencesKey("adult_mode_enabled")
     val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
 }
 
@@ -64,7 +68,9 @@ class SettingsRepository @Inject constructor(
             streaming = p[SettingsKeys.STREAMING] ?: d.streaming,
             memoryEnabled = p[SettingsKeys.MEMORY_ENABLED] ?: d.memoryEnabled,
             speakReplies = p[SettingsKeys.SPEAK_REPLIES] ?: d.speakReplies,
-            speechRate = p[SettingsKeys.SPEECH_RATE] ?: d.speechRate
+            speechRate = p[SettingsKeys.SPEECH_RATE] ?: d.speechRate,
+            adultAgeConfirmed = p[SettingsKeys.ADULT_AGE_CONFIRMED] ?: d.adultAgeConfirmed,
+            adultModeEnabled = p[SettingsKeys.ADULT_MODE_ENABLED] ?: d.adultModeEnabled
         )
     }
 

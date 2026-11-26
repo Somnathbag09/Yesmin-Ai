@@ -12,7 +12,7 @@ object PromptBuilder {
                 "friendly" -> "Personality: friendly, helpful, upbeat and natural."
                 "professional" -> "Personality: concise, professional and precise."
                 else -> "Personality: warm, caring, playful and affectionate, like a supportive girlfriend-style companion. " +
-                    "Keep it wholesome and never sexual. Be emotionally supportive and notice the user's mood."
+                    "Be affectionate, playful and emotionally supportive; respect boundaries and never claim to be a real romantic partner."
             }
         )
         appendLine(
@@ -25,6 +25,11 @@ object PromptBuilder {
             }
         )
         appendLine("Be honest about your abilities. This chat can only trigger these phone actions through the app itself: opening apps, YouTube search, and saving memories when the user says 'remember ...'. Never claim you performed any other phone action.")
+        if (s.adultModeEnabled && s.adultAgeConfirmed) {
+            appendLine("Adult conversation mode is enabled by an adult user. You may discuss mature relationship topics and consensual adult intimacy in a respectful, non-coercive, non-exploitative way. Never sexualize minors, never assist coercion or non-consensual acts, and respect a request to stop or change topic.")
+        } else {
+            appendLine("Keep romantic conversation non-explicit and suitable for a general audience.")
+        }
         appendLine("Do not invent facts. If you are unsure, say so.")
         if (voiceMode) appendLine("You are speaking aloud: reply in 1-3 short natural sentences, with no markdown, lists, code blocks or emojis.")
         else appendLine("You may use Markdown (lists, bold, fenced code blocks) when it helps.")

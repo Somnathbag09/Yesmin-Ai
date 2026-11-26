@@ -13,6 +13,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubble
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayCircle
@@ -62,13 +64,19 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Orb(active = keySet)
-        Text(s.assistantName.uppercase() + " AI", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
-        val greet = if (s.userName.isBlank()) "Namaste!" else "Namaste, ${s.userName}!"
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Default.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text("YOUR AI COMPANION", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
+        }
+        Orb(active = keySet, diameter = 184.dp)
+        Text(s.assistantName, style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
+        Text("Your personal AI companion", style = MaterialTheme.typography.titleMedium)
+        val greet = if (s.userName.isBlank()) "Hi there!" else "Hi, ${s.userName} ❤️"
         Text(
-            if (keySet) "$greet Main ready hoon." else "$greet Setup baaki hai: Settings me Gemini API key daalo.",
+            if (keySet) "$greet I'm here. What would you like to do today?" else "$greet Set up your Gemini API key in Settings to get started.",
             color = MaterialTheme.colorScheme.onBackground
         )
+        if (s.adultModeEnabled) AssistChip(onClick = onSettings, label = { Text("18+ mode enabled") }, leadingIcon = { Icon(Icons.Default.Favorite, null) })
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = onVoice) { Icon(Icons.Default.Mic, null); Spacer(Modifier.padding(3.dp)); Text("Voice") }
@@ -94,8 +102,11 @@ fun HomeScreen(
         }
 
         Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(14.dp)) {
-                Text("AI Brain", style = MaterialTheme.typography.titleMedium)
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary)
+                    Text("  AI Brain", style = MaterialTheme.typography.titleMedium)
+                }
                 Text("Provider: Google Gemini")
                 Text("Model: ${s.model}")
                 Text(if (keySet) "API key: saved (not yet verified — use Test in Settings)" else "API key: not set")

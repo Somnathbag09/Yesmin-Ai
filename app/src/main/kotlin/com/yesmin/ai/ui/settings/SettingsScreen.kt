@@ -80,6 +80,7 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
     var tokens by remember(s.maxTokens) { mutableStateOf(s.maxTokens.toFloat()) }
     var rate by remember(s.speechRate) { mutableStateOf(s.speechRate) }
     var confirmClear by remember { mutableStateOf(false) }
+    var confirmAdult by remember { mutableStateOf(false) }
     var micGranted by remember { mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) }
 
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -144,6 +145,28 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
             }
         }
 
+        Section("18+ Adult Conversation") {
+            Text("Optional mature relationship conversations. This setting does not unlock unrestricted content. It is intended only for adults and can be turned off at any time.", style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("I confirm I am 18 or older", Modifier.weight(1f))
+                Switch(checked = s.adultAgeConfirmed, onCheckedChange = { enabled ->
+                    if (enabled) confirmAdult = true else {
+                        vm.set(SettingsKeys.ADULT_AGE_CONFIRMED, false)
+                        vm.set(SettingsKeys.ADULT_MODE_ENABLED, false)
+                    }
+                })
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Adult conversation mode", Modifier.weight(1f))
+                Switch(
+                    checked = s.adultModeEnabled,
+                    enabled = s.adultAgeConfirmed,
+                    onCheckedChange = { vm.set(SettingsKeys.ADULT_MODE_ENABLED, it) }
+                )
+            }
+            Text(if (s.adultModeEnabled) "Enabled — mature, consensual topics only." else "Off — general-audience romantic conversation.", style = MaterialTheme.typography.bodySmall)
+        }
+
         Section("Voice") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Speak replies aloud (Voice screen)", Modifier.weight(1f)); Switch(checked = s.speakReplies, onCheckedChange = { vm.set(SettingsKeys.SPEAK_REPLIES, it) })
@@ -171,6 +194,21 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
             Text("YESMIN AI v${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})")
             Text("Theme: dark only in this build.", style = MaterialTheme.typography.bodySmall)
         }
+    }
+
+    if (confirmAdult) {
+        AlertDialog(
+            onDismissRequest = { confirmAdult = false },
+            title = { Text("Adult age confirmation") },
+            text = { Text("Confirm that you are 18 or older. This is a self-attestation, not formal age verification. Adult mode can be disabled at any time.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.set(SettingsKeys.ADULT_AGE_CONFIRMED, true)
+                    confirmAdult = false
+                }) { Text("I am 18+") }
+            },
+            dismissButton = { TextButton(onClick = { confirmAdult = false }) { Text("Cancel") } }
+        )
     }
 
     if (confirmClear) {
